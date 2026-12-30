@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENON GLORY VIP · Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #050810;
+  --bg-2: #0a101d;
+  --glass: rgba(13, 20, 36, 0.72);
+  --glass-strong: rgba(15, 23, 42, 0.88);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(16, 185, 129, 0.38);
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before, body::after {
+  content: "";
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.18;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before { background: #10b981; top: -160px; left: -120px; }
+body::after { background: #06b6d4; bottom: -180px; right: -120px; }
+a { color: inherit; text-decoration: none; }
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05); color: var(--text); font-weight: 600;
+  font-size: 13px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+}
+.btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  border: none; color: #03110d; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42); }
+.btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+.btn-danger:hover { background: rgba(239,68,68,0.28); }
+.btn-warn { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+.btn-warn:hover { background: rgba(245,158,11,0.28); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+.input, .select {
+  width: 100%; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(5, 8, 16, 0.72);
+  color: var(--text); font-size: 14px; outline: none; transition: border-color 0.2s;
+}
+.input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.14); }
+.select option { background: #0a101d; color: #f1f5f9; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+}
+.badge-ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-err { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-info { background: rgba(6,182,212,0.16); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.navbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 22px; background: rgba(5, 8, 16, 0.82);
+  backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; letter-spacing: 0.6px; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #10b981, #06b6d4); color: #03110d; font-weight: 900; font-size: 18px;
+  box-shadow: 0 6px 20px rgba(16,185,129,0.35);
+}
+.brand span small { display: block; font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 1.4px; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 60px; }
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card { padding: 16px 18px; position: relative; overflow: hidden; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-val { font-size: 26px; font-weight: 800; margin-top: 6px; background: linear-gradient(90deg, #fff, #a7f3d0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.card { padding: 20px; margin-bottom: 18px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.console {
+  background: rgba(3, 6, 12, 0.92); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; height: 270px; overflow-y: auto; font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 12px; line-height: 1.55;
+}
+.log-line { margin-bottom: 4px; word-break: break-word; }
+.log-time { color: #64748b; margin-right: 8px; }
+.log-success { color: #34d399; }
+.log-info { color: #38bdf8; }
+.log-warning { color: #fbbf24; }
+.log-error { color: #f87171; }
+.toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  padding: 12px 16px; border-radius: 12px; background: var(--glass-strong);
+  border: 1px solid var(--border-glow); color: var(--text); font-size: 13px; font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5); animation: slideIn 0.25s ease;
+}
+.toast.err { border-color: rgba(239,68,68,0.55); color: #fecaca; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2, 6, 14, 0.78); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal { width: 100%; max-width: 640px; padding: 22px; max-height: 88vh; overflow-y: auto; }
+.progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 10px 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width 0.35s ease; }
+.footer-credit { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; opacity: 0.75; }
+.footer-credit b { color: var(--accent); }
+
+.auth-shell {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 24px 16px;
+}
+.auth-card { width: 100%; max-width: 430px; padding: 28px; }
+.auth-header { text-align: center; margin-bottom: 22px; }
+.auth-logo {
+  width: 58px; height: 58px; border-radius: 18px; margin: 0 auto 12px;
+  display: grid; place-items: center; font-size: 26px; font-weight: 900; color: #03110d;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  box-shadow: 0 12px 32px rgba(16,185,129,0.4);
+}
+.auth-title { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+.auth-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+  background: rgba(5,8,16,0.75); border-radius: 13px; border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 9px; border-radius: 10px; border: none; background: transparent;
+  color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+}
+.tab.active { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.quick-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.notice-box { width: 100%; max-width: 430px; margin-bottom: 14px; padding: 12px 15px; border-left: 3px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="auth-shell">
+  <div id="noticesWrap" style="width:100%;max-width:430px;"></div>
+  <div class="glass auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">X</div>
+      <div class="auth-title">XENON GLORY VIP</div>
+      <div class="auth-sub">Free Fire OB56 Auto Glory & Squad Engine</div>
+      <div style="margin-top:10px;">
+        <span class="badge badge-ok" id="pingBadge"><span class="dot"></span> Connecting...</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+      <button class="tab" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+    </div>
+
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div class="field">
+        <label>Username</label>
+        <input class="input" id="username" placeholder="Enter username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input class="input" id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary" id="submitBtn" style="width:100%;padding:12px;font-size:14px;">Sign In to Dashboard</button>
+    </form>
+
+    <div class="quick-row">
+      <a href="/index" class="btn btn-sm" style="flex:1;">Control Center</a>
+      <a href="/admin-panel" class="btn btn-sm" style="flex:1;">Admin Panel</a>
+    </div>
+  </div>
+  <div class="footer-credit">Powered by <b>XENON</b> · OB56 Glory VIP Suite</div>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+let mode = 'login';
+function toast(msg, isErr=false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+function switchTab(t) {
+  mode = t;
+  document.getElementById('tabLogin').classList.toggle('active', t === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', t === 'register');
+  document.getElementById('submitBtn').textContent = t === 'login' ? 'Sign In to Dashboard' : 'Register (+20 Free Credits)';
+}
+async function submitAuth(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  btn.disabled = true;
+  try {
+    const url = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const d = await r.json();
+    if (!d.ok) {
+      toast(d.error || 'Authentication failed', true);
+    } else if (mode === 'register') {
+      toast('Account created! Signing you in...');
+      switchTab('login');
+      const r2 = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username, password})
+      });
+      const d2 = await r2.json();
+      if (d2.ok) window.location.href = '/dashboard';
+    } else {
+      toast('Welcome back, ' + username + '!');
+      window.location.href = '/dashboard';
+    }
+  } catch (err) {
+    toast('Server connection error', true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+(async () => {
+  try {
+    const p = await (await fetch('/api/ping')).json();
+    document.getElementById('pingBadge').innerHTML = `<span class="dot"></span> ${p.app || 'XENON GLORY'} · ${p.version || 'OB56'} ONLINE`;
+  } catch {
+    document.getElementById('pingBadge').className = 'badge badge-err';
+    document.getElementById('pingBadge').textContent = 'Server Offline';
+  }
+  try {
+    const me = await (await fetch('/api/auth/me')).json();
+    if (me.ok) window.location.href = '/dashboard';
+  } catch {}
+  try {
+    const n = await (await fetch('/api/notices')).json();
+    if (n.ok && n.notices && n.notices.length) {
+      document.getElementById('noticesWrap').innerHTML = n.notices.map(x => `
+        <div class="glass notice-box">
+          <div style="font-weight:700;font-size:13px;color:#34d399;">${x.title}</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${x.message}</div>
+        </div>
+      `).join('');
+    }
+  } catch {}
+})();
+</script>
+</body>
+</html>

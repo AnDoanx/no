@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENON GLORY VIP · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #050810;
+  --bg-2: #0a101d;
+  --glass: rgba(13, 20, 36, 0.72);
+  --glass-strong: rgba(15, 23, 42, 0.90);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(16, 185, 129, 0.38);
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before, body::after {
+  content: ""; position: fixed; width: 520px; height: 520px;
+  border-radius: 50%; filter: blur(120px); opacity: 0.18; z-index: -1; pointer-events: none;
+}
+body::before { background: #10b981; top: -160px; left: -120px; }
+body::after { background: #06b6d4; bottom: -180px; right: -120px; }
+a { color: inherit; text-decoration: none; }
+.glass {
+  background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05); color: var(--text); font-weight: 600;
+  font-size: 13px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+}
+.btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #06b6d4); border: none; color: #03110d; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+.btn-warn { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+.input, .select {
+  width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(5, 8, 16, 0.72); color: var(--text); font-size: 14px; outline: none;
+}
+.input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.14); }
+.select option { background: #0a101d; color: #f1f5f9; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.badge-ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-err { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-info { background: rgba(6,182,212,0.16); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.navbar {
+  position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 22px; background: rgba(5, 8, 16, 0.84);
+  backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #10b981, #06b6d4); color: #03110d; font-weight: 900; font-size: 18px;
+}
+.brand span small { display: block; font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 1.3px; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 60px; }
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card { padding: 16px 18px; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-val { font-size: 26px; font-weight: 800; margin-top: 6px; background: linear-gradient(90deg, #fff, #a7f3d0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.card { padding: 20px; margin-bottom: 18px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.console {
+  background: rgba(3, 6, 12, 0.92); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; height: 250px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55;
+}
+.log-line { margin-bottom: 4px; word-break: break-word; }
+.log-time { color: #64748b; margin-right: 8px; }
+.log-success { color: #34d399; }
+.log-info { color: #38bdf8; }
+.log-warning { color: #fbbf24; }
+.log-error { color: #f87171; }
+.toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 12px 16px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--border-glow); color: var(--text); font-size: 13px; font-weight: 600; }
+.toast.err { border-color: rgba(239,68,68,0.55); color: #fecaca; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,14,0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { width: 100%; max-width: 680px; padding: 22px; max-height: 88vh; overflow-y: auto; }
+.progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 10px 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width 0.35s ease; }
+.footer-credit { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; opacity: 0.75; }
+.footer-credit b { color: var(--accent); }
+
+.two-col { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; }
+@media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+.squad-card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(7,12,24,0.75); margin-bottom: 14px; }
+.bot-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+.bot-mini { padding: 11px 13px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+.notice-banner { padding: 12px 16px; border-left: 3px solid var(--accent); margin-bottom: 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.cred-box { padding: 12px; border-radius: 12px; background: rgba(5,8,16,0.8); border: 1px solid var(--border); margin-bottom: 10px; font-size: 12px; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-logo">X</div>
+    <span>XENON GLORY VIP<small>USER DASHBOARD</small></span>
+  </div>
+  <div class="nav-links">
+    <span class="badge badge-ok" id="userBadge">Loading...</span>
+    <span class="badge badge-info" id="creditBadge">0 Credits</span>
+    <a href="/index" class="btn btn-sm">Control Center</a>
+    <a href="/admin-panel" class="btn btn-sm" id="adminLink" style="display:none;">Admin Panel</a>
+    <button class="btn btn-sm" onclick="openModal('pwModal')">Password</button>
+    <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div id="noticesWrap"></div>
+
+  <div class="grid-stats">
+    <div class="glass stat-card"><div class="stat-label">Online Bots</div><div class="stat-val" id="dOnline">0 / 0</div><div class="stat-sub">Live XENON workers</div></div>
+    <div class="glass stat-card"><div class="stat-label">Active Matches</div><div class="stat-val" id="dActive">0</div><div class="stat-sub" id="dCompleted">0 completed</div></div>
+    <div class="glass stat-card"><div class="stat-label">Bots Glory</div><div class="stat-val" id="dGlory">0</div><div class="stat-sub" id="dGloryGain">Guild Weekly: 0</div></div>
+    <div class="glass stat-card"><div class="stat-label">EXP Gained</div><div class="stat-val" id="dExp">0</div><div class="stat-sub" id="dExpHr">0 / hr</div></div>
+    <div class="glass stat-card"><div class="stat-label">Uptime</div><div class="stat-val" id="dUptime">0m</div><div class="stat-sub" id="dMhr">0 matches/hr</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="glass card">
+      <div class="card-head">
+        <div class="card-title">Launch Guild Glory Squad</div>
+        <span class="badge badge-ok">1 Credit = 1 XENON Bot</span>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Server Region</label>
+          <select class="select" id="gRegion">
+            <option value="BD">BD — Bangladesh</option>
+            <option value="IND">IND — India</option>
+            <option value="SG">SG — Singapore</option>
+            <option value="PK">PK — Pakistan</option>
+            <option value="ID">ID — Indonesia</option>
+            <option value="ME">ME — Middle East</option>
+            <option value="VN">VN — Vietnam</option>
+            <option value="TH">TH — Thailand</option>
+            <option value="BR">BR — Brazil</option>
+            <option value="NA">NA — North America</option>
+            <option value="EUROPE">EUROPE — Europe</option>
+            <option value="SAC">SAC — South America</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Guild / Clan ID</label>
+          <input class="input" id="gClan" placeholder="Enter Guild ID">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px;">Bot Count (1-4)</label>
+          <input class="input" id="gCount" type="number" min="1" max="4" value="4">
+        </div>
+        <div>
+          <button class="btn btn-primary" style="width:100%;" id="btnStartGuild" onclick="startGuild()">Launch Squad</button>
+        </div>
+      </div>
+
+      <div id="dProgBox" style="display:none;margin-top:16px;padding:12px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+          <span id="dProgStage">Creating XENON bots...</span>
+          <span id="dProgNum">0 / 4</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="dProgBar" style="width:10%;"></div></div>
+        <div id="dProgLog" style="font-size:11px;color:#a7f3d0;font-family:monospace;max-height:70px;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <div class="glass card">
+      <div class="card-head">
+        <div class="card-title">Redeem Coupon</div>
+        <span class="badge badge-info">Instant Credits</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input class="input" id="couponCode" placeholder="e.g. XENON-WELCOME">
+        <button class="btn btn-primary" onclick="redeemCoupon()">Redeem</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:10px;">Enter a valid XENON coupon code to add credits directly to your account balance.</div>
+    </div>
+  </div>
+
+  <div class="glass card">
+    <div class="card-head">
+      <div class="card-title">Active Squads & Live Guild Glory</div>
+      <button class="btn btn-sm" onclick="refreshAll()">Sync Now</button>
+    </div>
+    <div id="squadsWrap"><div style="color:var(--muted);font-size:13px;">Loading active squads...</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="glass card">
+      <div class="card-head"><div class="card-title">Launch History</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Guild ID</th><th>Region</th><th>Bots</th><th>Date</th></tr></thead>
+          <tbody id="histTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="glass card">
+      <div class="card-head">
+        <div class="card-title">Live Console</div>
+        <button class="btn btn-danger btn-sm" onclick="clearLogs()">Clear</button>
+      </div>
+      <div class="console" id="dConsole"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">Powered by <b>XENON</b> · OB56 Glory VIP Dashboard</div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="pwModal">
+  <div class="glass modal">
+    <div class="card-head">
+      <div class="card-title">Change Account Password</div>
+      <button class="btn btn-sm" onclick="closeModal('pwModal')">Close</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="input" id="oldPw" type="password" placeholder="Current password">
+      <input class="input" id="newPw" type="password" placeholder="New password (min 4 chars)">
+      <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+    </div>
+  </div>
+</div>
+
+<!-- Squad Credentials Modal -->
+<div class="modal-backdrop" id="credModal">
+  <div class="glass modal">
+    <div class="card-head">
+      <div class="card-title" id="credTitle">Squad Credentials</div>
+      <button class="btn btn-sm" onclick="closeModal('credModal')">Close</button>
+    </div>
+    <div id="credBody"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+function toast(msg, isErr=false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast('Copied to clipboard!')).catch(() => toast('Copy failed', true));
+}
+function fmtTime(sec) {
+  sec = Number(sec || 0);
+  const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  return h ? `${h}h ${m}m` : `${m}m ${s}s`;
+}
+function statusBadge(st, paused) {
+  if (paused || st === 'PAUSED') return '<span class="badge badge-warn">PAUSED</span>';
+  const u = String(st||'').toUpperCase();
+  if (u.includes('MATCH') || u.includes('ONLINE')) return `<span class="badge badge-ok">${u}</span>`;
+  if (u.includes('SEARCH') || u.includes('TEAM') || u.includes('CONNECT')) return `<span class="badge badge-info">${u}</span>`;
+  return `<span class="badge badge-err">${u||'OFFLINE'}</span>`;
+}
+async function loadMe() {
+  const r = await fetch('/api/auth/me');
+  const d = await r.json();
+  if (!d.ok) { window.location.href = '/login'; return false; }
+  document.getElementById('userBadge').textContent = '@' + d.username;
+  document.getElementById('creditBadge').textContent = (d.credits || 0).toLocaleString() + ' Credits';
+  if (d.is_admin) document.getElementById('adminLink').style.display = 'inline-flex';
+  return true;
+}
+async function logout() {
+  await fetch('/api/auth/logout', {method: 'POST'});
+  window.location.href = '/login';
+}
+async function redeemCoupon() {
+  const code = document.getElementById('couponCode').value.trim();
+  if (!code) return toast('Enter coupon code', true);
+  const r = await fetch('/api/user/redeem', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({code})});
+  const d = await r.json();
+  if (d.ok) {
+    toast(`+${d.credits_added} credits added! Balance: ${d.new_balance}`);
+    document.getElementById('couponCode').value = '';
+    loadMe();
+  } else toast(d.error || 'Invalid coupon', true);
+}
+async function startGuild() {
+  const region = document.getElementById('gRegion').value;
+  const clan_id = document.getElementById('gClan').value.trim();
+  const count = Number(document.getElementById('gCount').value || 4);
+  if (!clan_id) return toast('Guild ID is required', true);
+  const r = await fetch('/api/user/start_guild', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({region, clan_id, count})
+  });
+  const d = await r.json();
+  if (d.ok) {
+    toast('XENON squad launch started! Credits left: ' + d.credits_left);
+    loadMe(); refreshAll(); loadHistory();
+  } else toast(d.error || 'Launch failed', true);
+}
+async function changePassword() {
+  const old_password = document.getElementById('oldPw').value;
+  const new_password = document.getElementById('newPw').value;
+  const r = await fetch('/api/user/change_password', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({old_password, new_password})
+  });
+  const d = await r.json();
+  if (d.ok) { toast('Password updated!'); closeModal('pwModal'); }
+  else toast(d.error || 'Update failed', true);
+}
+async function showCreds(group_id, clan_id) {
+  const r = await fetch(`/api/user/squad_info?group_id=${encodeURIComponent(group_id)}&clan_id=${encodeURIComponent(clan_id)}`);
+  const d = await r.json();
+  if (!d.ok) return toast(d.error || 'Failed to fetch credentials', true);
+  document.getElementById('credTitle').textContent = `Squad #${group_id} Credentials (Guild ${clan_id})`;
+  document.getElementById('credBody').innerHTML = (d.bots || []).map(b => `
+    <div class="cred-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <b>${b.nickname}</b><span class="badge badge-info">${b.region} · Lv.${b.level}</span>
+      </div>
+      <div style="color:var(--muted);">Account ID: <b style="color:#fff;">${b.account_id}</b></div>
+      <div style="color:var(--muted);">Guest UID: <b style="color:#fff;">${b.auth_uid}</b> · Pass: <b style="color:#34d399;">${b.password}</b></div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyText('${b.auth_uid}:${b.password}')">Copy UID:Pass</button>
+        ${b.token ? `<button class="btn btn-sm" onclick="copyText('${b.token}')">Copy JWT</button>` : ''}
+      </div>
+    </div>
+  `).join('') || '<div style="color:var(--muted);">No bot credentials found.</div>';
+  openModal('credModal');
+}
+async function teamAct(group_id, action) {
+  const r = await fetch('/api/team/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({group_id, action})});
+  const d = await r.json();
+  toast(d.ok ? `Squad ${action} OK` : (d.error||'Failed'), !d.ok);
+  refreshAll();
+}
+async function teamDel(group_id) {
+  if (!confirm('Delete squad #' + group_id + '?')) return;
+  const r = await fetch('/api/team/delete', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({group_id})});
+  const d = await r.json();
+  toast(d.ok ? 'Squad deleted' : 'Delete failed', !d.ok);
+  refreshAll();
+}
+async function syncClan(clan_id, region) {
+  await fetch(`/api/clan/info?clan_id=${encodeURIComponent(clan_id)}&region=${encodeURIComponent(region)}&refresh=1`);
+  toast('Guild glory synced!');
+  refreshAll();
+}
+async function resetBaseline(clan_id, region) {
+  const r = await fetch('/api/clan/reset_baseline', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({clan_id, region})});
+  const d = await r.json();
+  toast(d.ok ? 'Glory baseline reset!' : 'Reset failed', !d.ok);
+  refreshAll();
+}
+async function botAct(ep, uid) {
+  await fetch(ep, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({uid})});
+  toast('Updated bot ' + uid);
+  refreshAll();
+}
+async function clearLogs() {
+  await fetch('/api/logs/clear', {method:'POST'});
+  document.getElementById('dConsole').innerHTML = '';
+}
+async function loadHistory() {
+  try {
+    const r = await fetch('/api/user/history');
+    const d = await r.json();
+    const rows = d.history || [];
+    document.getElementById('histTable').innerHTML = rows.length ? rows.map(h => `
+      <tr>
+        <td style="font-weight:700;">${h.clan_id || h.guild_id}</td>
+        <td><span class="badge badge-info">${h.region || 'BD'}</span></td>
+        <td>${h.count || 4}</td>
+        <td style="color:var(--muted);">${new Date((h.at||0)*1000).toLocaleString()}</td>
+      </tr>
+    `).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">No launches yet.</td></tr>';
+  } catch {}
+}
+async function loadNotices() {
+  try {
+    const d = await (await fetch('/api/notices')).json();
+    if (d.ok && d.notices && d.notices.length) {
+      document.getElementById('noticesWrap').innerHTML = d.notices.map(n => `
+        <div class="glass notice-banner">
+          <div><b style="color:#34d399;">${n.title}:</b> <span style="color:#cbd5e1;font-size:13px;">${n.message}</span></div>
+        </div>
+      `).join('');
+    }
+  } catch {}
+}
+async function refreshAll() {
+  try {
+    const [st, tm] = await Promise.all([
+      fetch('/api/stats').then(r=>r.json()),
+      fetch('/api/teams').then(r=>r.json())
+    ]);
+    document.getElementById('dOnline').textContent = `${st.total_online||0} / ${st.total_accounts||0}`;
+    document.getElementById('dActive').textContent = st.total_active_matches || 0;
+    document.getElementById('dCompleted').textContent = `${st.total_matches||0} completed`;
+    document.getElementById('dGlory').textContent = (st.real_bots_glory ?? st.total_glory ?? 0).toLocaleString();
+    document.getElementById('dGloryGain').textContent = `Guild Weekly: ${(st.real_weekly_glory||0).toLocaleString()} (+${(st.real_weekly_gained||0).toLocaleString()})`;
+    document.getElementById('dExp').textContent = (st.total_gained_exp||0).toLocaleString();
+    document.getElementById('dExpHr').textContent = `${(st.exp_per_hour||0).toLocaleString()} / hr`;
+    document.getElementById('dUptime').textContent = fmtTime(st.uptime);
+    document.getElementById('dMhr').textContent = `${st.matches_per_hour||0} matches/hr`;
+
+    const pb = document.getElementById('dProgBox');
+    if (st.creating) {
+      pb.style.display = 'block';
+      const cm = st.create_meta || {};
+      const done = cm.done || 0, tot = cm.total || 4;
+      document.getElementById('dProgStage').textContent = cm.stage_text || 'Generating...';
+      document.getElementById('dProgNum').textContent = `${done} / ${tot}`;
+      document.getElementById('dProgBar').style.width = Math.max(10, Math.round((done/tot)*100)) + '%';
+      document.getElementById('dProgLog').innerHTML = (st.create_progress||[]).slice(-6).map(l=>`<div>${l}</div>`).join('');
+    } else pb.style.display = 'none';
+
+    const teams = tm.teams || [];
+    document.getElementById('squadsWrap').innerHTML = teams.length ? teams.map(t => {
+      const ci = t.clan_info || {};
+      const botsHtml = (t.bots_live || []).map(b => `
+        <div class="bot-mini">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <b style="font-size:13px;">${b.nickname}</b>
+            ${statusBadge(b.status, b.is_paused)}
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+            UID: ${b.uid} · Lv.${b.level} · Matches: ${b.active_matches}/${b.matches_played} · Glory: <b style="color:#34d399;">${b.clan_glory}</b>
+          </div>
+          <div style="display:flex;gap:5px;margin-top:7px;">
+            <button class="btn btn-sm" onclick="botAct('/api/account/pause','${b.uid}')">${b.is_paused?'Resume':'Pause'}</button>
+            <button class="btn btn-sm" onclick="botAct('/api/account/restart','${b.uid}')">Restart</button>
+          </div>
+        </div>
+      `).join('');
+      return `<div class="squad-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:16px;font-weight:800;">${ci.clan_name || ('Guild ' + t.clan_id)} <span class="badge badge-info">${t.region}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+              Guild ID: <b>${t.clan_id}</b> · Lv.${ci.level||1} · Members: ${ci.member_count||0}/${ci.capacity||55} · Squad #${t.group_id}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="syncClan('${t.clan_id}','${t.region}')">Sync Glory</button>
+            <button class="btn btn-sm" onclick="resetBaseline('${t.clan_id}','${t.region}')">Reset Base</button>
+            <button class="btn btn-sm" onclick="showCreds('${t.group_id}','${t.clan_id}')">Credentials</button>
+            <button class="btn btn-warn btn-sm" onclick="teamAct('${t.group_id}','toggle_pause')">Pause/Resume</button>
+            <button class="btn btn-sm" onclick="teamAct('${t.group_id}','restart')">Restart</button>
+            <button class="btn btn-danger btn-sm" onclick="teamDel('${t.group_id}')">Delete</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);font-size:12px;">
+          <span>Weekly Glory: <b style="color:#34d399;">${(ci.weekly_glory||0).toLocaleString()}</b></span>
+          <span>Started Base: <b>${(ci.initial_weekly_glory||0).toLocaleString()}</b></span>
+          <span>Gained: <b style="color:#22d3ee;">+${(ci.weekly_gained||0).toLocaleString()}</b></span>
+          <span>Squad Matches: <b>${t.active_matches||0} live / ${t.matches_played||0} done</b></span>
+        </div>
+        <div class="bot-mini-grid">${botsHtml}</div>
+      </div>`;
+    }).join('') : '<div style="color:var(--muted);font-size:13px;">No active squads. Launch a XENON squad above to start farming guild glory!</div>';
+
+    const cbox = document.getElementById('dConsole');
+    cbox.innerHTML = (st.logs || []).slice(-100).map(l => `
+      <div class="log-line log-${(l.level||'info').toLowerCase()}"><span class="log-time">[${l.time||''}]</span>${l.message}</div>
+    `).join('');
+    cbox.scrollTop = cbox.scrollHeight;
+  } catch {}
+}
+(async () => {
+  if (await loadMe()) {
+    loadNotices();
+    loadHistory();
+    refreshAll();
+    setInterval(refreshAll, 3000);
+  }
+})();
+</script>
+</body>
+</html>

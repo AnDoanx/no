@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENON GLORY VIP · Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #050810;
+  --bg-2: #0a101d;
+  --glass: rgba(13, 20, 36, 0.72);
+  --glass-strong: rgba(15, 23, 42, 0.90);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(16, 185, 129, 0.38);
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before, body::after {
+  content: ""; position: fixed; width: 520px; height: 520px;
+  border-radius: 50%; filter: blur(120px); opacity: 0.18; z-index: -1; pointer-events: none;
+}
+body::before { background: #10b981; top: -160px; left: -120px; }
+body::after { background: #06b6d4; bottom: -180px; right: -120px; }
+a { color: inherit; text-decoration: none; }
+.glass {
+  background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05); color: var(--text); font-weight: 600;
+  font-size: 13px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+}
+.btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #06b6d4); border: none; color: #03110d; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+.btn-warn { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+.input, .select {
+  width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(5, 8, 16, 0.72); color: var(--text); font-size: 14px; outline: none;
+}
+.input:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.14); }
+.select option { background: #0a101d; color: #f1f5f9; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.badge-ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-warn { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-err { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.badge-info { background: rgba(6,182,212,0.16); color: #22d3ee; border: 1px solid rgba(6,182,212,0.3); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.navbar {
+  position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 22px; background: rgba(5, 8, 16, 0.84);
+  backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #10b981, #06b6d4); color: #03110d; font-weight: 900; font-size: 18px;
+}
+.brand span small { display: block; font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 1.3px; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.container { max-width: 1380px; margin: 0 auto; padding: 22px 18px 60px; }
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card { padding: 16px 18px; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-val { font-size: 26px; font-weight: 800; margin-top: 6px; background: linear-gradient(90deg, #fff, #a7f3d0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.card { padding: 20px; margin-bottom: 18px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.console {
+  background: rgba(3, 6, 12, 0.92); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; height: 250px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55;
+}
+.log-line { margin-bottom: 4px; word-break: break-word; }
+.log-time { color: #64748b; margin-right: 8px; }
+.log-success { color: #34d399; }
+.log-info { color: #38bdf8; }
+.log-warning { color: #fbbf24; }
+.log-error { color: #f87171; }
+.toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 12px 16px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--border-glow); color: var(--text); font-size: 13px; font-weight: 600; }
+.toast.err { border-color: rgba(239,68,68,0.55); color: #fecaca; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,14,0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { width: 100%; max-width: 680px; padding: 22px; max-height: 88vh; overflow-y: auto; }
+.progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 10px 0; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); transition: width 0.35s ease; }
+.footer-credit { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; opacity: 0.75; }
+.footer-credit b { color: var(--accent); }
+
+.lock-shell { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lock-card { width: 100%; max-width: 400px; padding: 28px; text-align: center; }
+.tabs-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-btn { padding: 9px 15px; border-radius: 11px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+.tab-btn.active { background: rgba(16,185,129,0.18); color: #34d399; border-color: rgba(16,185,129,0.4); }
+.panel { display: none; }
+.panel.active { display: block; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+</style>
+</head>
+<body>
+
+<div id="lockScreen" class="lock-shell" style="display:none;">
+  <div class="glass lock-card">
+    <div class="brand-logo" style="width:56px;height:56px;margin:0 auto 14px;font-size:24px;">X</div>
+    <h2 style="font-size:20px;font-weight:800;">XENON ADMIN PANEL</h2>
+    <p style="font-size:13px;color:var(--muted);margin:6px 0 18px;">Enter Admin Password to unlock management controls</p>
+    <form onsubmit="adminLogin(event)">
+      <input class="input" id="adminPw" type="password" placeholder="Admin Password" required style="margin-bottom:12px;">
+      <button class="btn btn-primary" style="width:100%;padding:12px;">Unlock Admin Suite</button>
+    </form>
+    <div style="margin-top:14px;"><a href="/login" style="font-size:12px;color:var(--muted);">Back to Login</a></div>
+  </div>
+</div>
+
+<div id="adminApp" style="display:none;">
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-logo">X</div>
+      <span>XENON ADMIN SUITE<small>MASTER CONTROL</small></span>
+    </div>
+    <div class="nav-links">
+      <a href="/dashboard" class="btn btn-sm">Dashboard</a>
+      <a href="/index" class="btn btn-sm">Control Center</a>
+      <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="grid-stats">
+      <div class="glass stat-card"><div class="stat-label">Total Users</div><div class="stat-val" id="aUsers">0</div><div class="stat-sub" id="aCredits">0 total credits</div></div>
+      <div class="glass stat-card"><div class="stat-label">Online Bots</div><div class="stat-val" id="aBots">0 / 0</div><div class="stat-sub" id="aActiveM">0 active matches</div></div>
+      <div class="glass stat-card"><div class="stat-label">Bots Glory</div><div class="stat-val" id="aGlory">0</div><div class="stat-sub" id="aMatches">0 matches · Guild: 0</div></div>
+      <div class="glass stat-card"><div class="stat-label">Coupons</div><div class="stat-val" id="aCoupons">0</div><div class="stat-sub" id="aSpent">0 credits spent</div></div>
+    </div>
+
+    <div class="glass card">
+      <div class="card-head"><div class="card-title">Quick Bulk Actions</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="bulkAct('sync_guilds')">Sync All Guilds</button>
+        <button class="btn btn-warn btn-sm" onclick="bulkAct('pause_all')">Pause All Bots</button>
+        <button class="btn btn-sm" onclick="bulkAct('resume_all')">Resume All Bots</button>
+        <button class="btn btn-sm" onclick="bulkAct('restart_all')">Restart All Squads</button>
+        <button class="btn btn-danger btn-sm" onclick="bulkAct('clear_logs')">Clear Engine Logs</button>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="showPanel('pUsers', this)">Users</button>
+      <button class="tab-btn" onclick="showPanel('pCoupons', this)">Coupons</button>
+      <button class="tab-btn" onclick="showPanel('pSquads', this)">Squads</button>
+      <button class="tab-btn" onclick="showPanel('pNotices', this)">Notices</button>
+      <button class="tab-btn" onclick="showPanel('pSettings', this)">Engine Settings</button>
+      <button class="tab-btn" onclick="showPanel('pLogs', this)">Logs & History</button>
+    </div>
+
+    <!-- Users Panel -->
+    <div class="panel active" id="pUsers">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Create New User</div></div>
+        <div class="form-row">
+          <input class="input" id="nuName" placeholder="Username">
+          <input class="input" id="nuPass" placeholder="Password (min 4)">
+          <input class="input" id="nuCred" type="number" value="20" placeholder="Initial Credits">
+          <button class="btn btn-primary" onclick="createUser()">Create User</button>
+        </div>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Registered Users</div><button class="btn btn-sm" onclick="loadUsers()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Username</th><th>Credits</th><th>Launches</th><th>Actions</th></tr></thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coupons Panel -->
+    <div class="panel" id="pCoupons">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Generate XENON Coupons</div></div>
+        <div class="form-row">
+          <div><label style="font-size:12px;color:var(--muted);">Credits per Coupon</label><input class="input" id="cpCred" type="number" value="50"></div>
+          <div><label style="font-size:12px;color:var(--muted);">Quantity (1-20)</label><input class="input" id="cpQty" type="number" value="1" min="1" max="20"></div>
+          <button class="btn btn-primary" onclick="createCoupon()">Generate Codes</button>
+          <button class="btn btn-danger" onclick="deleteUsedCoupons()">Purge Used</button>
+        </div>
+        <div id="newCodesBox" style="display:none;margin-top:12px;padding:10px;border-radius:10px;background:rgba(16,185,129,0.1);font-family:monospace;font-size:13px;"></div>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">All Coupons</div><button class="btn btn-sm" onclick="loadCoupons()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Credits</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="couponsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Squads Panel -->
+    <div class="panel" id="pSquads">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Active Squads</div><button class="btn btn-sm" onclick="loadSquads()">Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Squad / Guild</th><th>Region</th><th>Live Bots</th><th>Weekly Glory</th><th>Matches</th><th>Actions</th></tr></thead>
+            <tbody id="squadsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notices Panel -->
+    <div class="panel" id="pNotices">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Publish Global Notice</div></div>
+        <div class="form-row">
+          <input class="input" id="ntTitle" placeholder="Notice Title">
+          <input class="input" id="ntMsg" placeholder="Notice Message">
+          <button class="btn btn-primary" onclick="createNotice()">Publish Notice</button>
+        </div>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Active Notices</div></div>
+        <div id="noticesList"></div>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="panel" id="pSettings">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">OB56 Match Engine Parameters</div></div>
+        <div class="form-row">
+          <div><label style="font-size:12px;color:var(--muted);">Max Concurrent Matches</label><input class="input" id="sMaxConc" type="number"></div>
+          <div><label style="font-size:12px;color:var(--muted);">Match Idle Timeout (s)</label><input class="input" id="sIdle" type="number"></div>
+          <div><label style="font-size:12px;color:var(--muted);">Search Timeout (s)</label><input class="input" id="sSearch" type="number"></div>
+          <div><label style="font-size:12px;color:var(--muted);">Token Cache TTL (s)</label><input class="input" id="sTtl" type="number"></div>
+          <div><label style="font-size:12px;color:var(--muted);">New Match Delay (s)</label><input class="input" id="sDelay" type="number" step="0.5"></div>
+          <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logs & History Panel -->
+    <div class="panel" id="pLogs">
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Live Admin Logs</div><button class="btn btn-sm" onclick="loadLogs()">Refresh</button></div>
+        <div class="console" id="aConsole"></div>
+      </div>
+      <div class="glass card">
+        <div class="card-head"><div class="card-title">Global Launch History</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Guild ID</th><th>Region</th><th>Bots</th><th>Date</th></tr></thead>
+            <tbody id="aHistTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-credit">Powered by <b>XENON</b> · OB56 Glory VIP Admin Suite</div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+function toast(msg, isErr=false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' err' : '');
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+async function adminLogin(e) {
+  e.preventDefault();
+  const password = document.getElementById('adminPw').value;
+  const r = await fetch('/api/admin/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password})});
+  const d = await r.json();
+  if (d.ok) { toast('Admin authenticated!'); initAdmin(); }
+  else toast(d.error || 'Wrong password', true);
+}
+async function logout() {
+  await fetch('/api/auth/logout', {method:'POST'});
+  location.reload();
+}
+async function bulkAct(action) {
+  const r = await fetch('/api/admin/bulk', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action})});
+  const d = await r.json();
+  toast(d.ok ? `Bulk ${action} completed` : (d.error||'Failed'), !d.ok);
+  loadStats(); loadSquads(); loadLogs();
+}
+async function loadStats() {
+  const d = await (await fetch('/api/admin/stats')).json();
+  if (!d.ok) return false;
+  document.getElementById('aUsers').textContent = d.total_users || 0;
+  document.getElementById('aCredits').textContent = `${(d.total_credits||0).toLocaleString()} total credits`;
+  document.getElementById('aBots').textContent = `${d.online_bots||0} / ${d.total_bots||0}`;
+  document.getElementById('aActiveM').textContent = `${d.active_matches||0} active matches`;
+  document.getElementById('aGlory').textContent = (d.bot_glory ?? d.total_glory ?? 0).toLocaleString();
+  document.getElementById('aMatches').textContent = `${d.total_matches||0} matches · Guild: ${(d.guild_weekly_glory||0).toLocaleString()}`;
+  document.getElementById('aCoupons').textContent = d.total_coupons || 0;
+  document.getElementById('aSpent').textContent = `${d.total_spent||0} credits spent`;
+  return true;
+}
+async function loadUsers() {
+  const d = await (await fetch('/api/admin/users')).json();
+  document.getElementById('usersTable').innerHTML = (d.users || []).map(u => `
+    <tr>
+      <td style="font-weight:700;">@${u.username}</td>
+      <td style="color:#34d399;font-weight:700;">${(u.credits||0).toLocaleString()}</td>
+      <td>${(u.guilds||[]).length}</td>
+      <td style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="addCred('${u.username}')">+Credits</button>
+        <button class="btn btn-sm" onclick="setCred('${u.username}')">Set</button>
+        <button class="btn btn-warn btn-sm" onclick="resetPw('${u.username}')">Reset PW</button>
+        <button class="btn btn-danger btn-sm" onclick="delUser('${u.username}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+async function createUser() {
+  const username = document.getElementById('nuName').value.trim();
+  const password = document.getElementById('nuPass').value.trim();
+  const credits = Number(document.getElementById('nuCred').value || 0);
+  const r = await fetch('/api/admin/user/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'create_user', username, password, credits})});
+  const d = await r.json();
+  toast(d.ok ? `User @${username} created` : (d.error||'Failed'), !d.ok);
+  if (d.ok) { document.getElementById('nuName').value=''; document.getElementById('nuPass').value=''; loadUsers(); loadStats(); }
+}
+async function addCred(username) {
+  const amt = prompt('Add credits to @' + username + ':', '50');
+  if (amt === null) return;
+  const r = await fetch('/api/admin/credits/add', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username, amount: Number(amt)})});
+  const d = await r.json();
+  toast(d.ok ? `New balance: ${d.new_balance}` : (d.error||'Failed'), !d.ok);
+  loadUsers(); loadStats();
+}
+async function setCred(username) {
+  const val = prompt('Set exact credits for @' + username + ':', '100');
+  if (val === null) return;
+  const r = await fetch('/api/admin/user/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'set_credits', username, credits: Number(val)})});
+  const d = await r.json();
+  toast(d.ok ? `Balance set to ${d.new_balance}` : (d.error||'Failed'), !d.ok);
+  loadUsers(); loadStats();
+}
+async function resetPw(username) {
+  const pw = prompt('New password for @' + username + ' (min 4 chars):');
+  if (!pw) return;
+  const r = await fetch('/api/admin/user/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'reset_password', username, password: pw})});
+  const d = await r.json();
+  toast(d.ok ? 'Password reset!' : (d.error||'Failed'), !d.ok);
+}
+async function delUser(username) {
+  if (!confirm('Delete user @' + username + '?')) return;
+  const r = await fetch('/api/admin/user/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'delete_user', username})});
+  const d = await r.json();
+  toast(d.ok ? 'User deleted' : (d.error||'Failed'), !d.ok);
+  loadUsers(); loadStats();
+}
+async function loadCoupons() {
+  const d = await (await fetch('/api/admin/coupons')).json();
+  document.getElementById('couponsTable').innerHTML = (d.coupons || []).map(c => `
+    <tr>
+      <td style="font-family:monospace;font-weight:700;">${c.code}</td>
+      <td>${c.credits}</td>
+      <td>${c.used_by ? `<span class="badge badge-warn">Used by @${c.used_by}</span>` : '<span class="badge badge-ok">Available</span>'}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="delCoupon('${c.code}')">Delete</button></td>
+    </tr>
+  `).join('');
+}
+async function createCoupon() {
+  const credits = Number(document.getElementById('cpCred').value || 50);
+  const count = Number(document.getElementById('cpQty').value || 1);
+  const r = await fetch('/api/admin/coupon/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({credits, count})});
+  const d = await r.json();
+  if (d.ok) {
+    const box = document.getElementById('newCodesBox');
+    box.style.display = 'block';
+    box.textContent = 'Generated: ' + (d.codes || [d.code]).join(', ');
+    toast(`Generated ${d.count} coupon(s)!`);
+    loadCoupons(); loadStats();
+  } else toast(d.error || 'Failed', true);
+}
+async function delCoupon(code) {
+  await fetch('/api/admin/coupon/delete', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mode:'single', code})});
+  loadCoupons(); loadStats();
+}
+async function deleteUsedCoupons() {
+  const r = await fetch('/api/admin/coupon/delete', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mode:'used'})});
+  const d = await r.json();
+  toast(`Purged ${d.removed || 0} used coupons`);
+  loadCoupons(); loadStats();
+}
+async function loadSquads() {
+  const d = await (await fetch('/api/admin/squads')).json();
+  document.getElementById('squadsTable').innerHTML = (d.teams || []).map(t => `
+    <tr>
+      <td><b>${(t.clan_info||{}).clan_name || t.clan_id}</b><div style="font-size:11px;color:var(--muted);">#${t.group_id}</div></td>
+      <td><span class="badge badge-info">${t.region}</span></td>
+      <td>${t.alive_bots}/${t.count}</td>
+      <td style="color:#34d399;font-weight:700;">${((t.clan_info||{}).weekly_glory||0).toLocaleString()}</td>
+      <td>${t.active_matches||0} live / ${t.matches_played||0}</td>
+      <td style="display:flex;gap:5px;">
+        <button class="btn btn-sm" onclick="squadAct('${t.group_id}','toggle_pause')">Pause</button>
+        <button class="btn btn-sm" onclick="squadAct('${t.group_id}','restart')">Restart</button>
+        <button class="btn btn-danger btn-sm" onclick="squadDel('${t.group_id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No active squads.</td></tr>';
+}
+async function squadAct(group_id, action) {
+  await fetch('/api/team/action', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({group_id, action})});
+  toast(`Squad ${action} OK`); loadSquads();
+}
+async function squadDel(group_id) {
+  if (!confirm('Delete squad #' + group_id + '?')) return;
+  await fetch('/api/team/delete', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({group_id})});
+  toast('Squad deleted'); loadSquads();
+}
+async function loadNotices() {
+  const d = await (await fetch('/api/admin/notices')).json();
+  document.getElementById('noticesList').innerHTML = (d.notices || []).map(n => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+      <div><b>${n.title}</b><div style="font-size:12px;color:var(--muted);">${n.message}</div></div>
+      <button class="btn btn-danger btn-sm" onclick="dismissNotice('${n.id}')">Remove</button>
+    </div>
+  `).join('') || '<div style="color:var(--muted);font-size:13px;">No active notices.</div>';
+}
+async function createNotice() {
+  const title = document.getElementById('ntTitle').value.trim();
+  const message = document.getElementById('ntMsg').value.trim();
+  const r = await fetch('/api/admin/notice/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title, message})});
+  const d = await r.json();
+  toast(d.ok ? 'Notice published!' : (d.error||'Failed'), !d.ok);
+  if (d.ok) { document.getElementById('ntTitle').value=''; document.getElementById('ntMsg').value=''; loadNotices(); }
+}
+async function dismissNotice(id) {
+  await fetch('/api/admin/notice/dismiss', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
+  loadNotices();
+}
+async function loadSettings() {
+  const d = await (await fetch('/api/admin/settings')).json();
+  if (!d.ok) return;
+  document.getElementById('sMaxConc').value = d.max_concurrent_matches;
+  document.getElementById('sIdle').value = d.match_idle_timeout;
+  document.getElementById('sSearch').value = d.match_search_timeout;
+  document.getElementById('sTtl').value = d.token_cache_ttl;
+  document.getElementById('sDelay').value = d.new_match_delay;
+}
+async function saveSettings() {
+  const payload = {
+    max_concurrent_matches: Number(document.getElementById('sMaxConc').value),
+    match_idle_timeout: Number(document.getElementById('sIdle').value),
+    match_search_timeout: Number(document.getElementById('sSearch').value),
+    token_cache_ttl: Number(document.getElementById('sTtl').value),
+    new_match_delay: Number(document.getElementById('sDelay').value),
+  };
+  const r = await fetch('/api/admin/settings', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+  const d = await r.json();
+  toast(d.ok ? 'Engine settings saved!' : 'Save failed', !d.ok);
+}
+async function loadLogs() {
+  const [lg, hi] = await Promise.all([
+    fetch('/api/admin/logs').then(r=>r.json()),
+    fetch('/api/admin/history').then(r=>r.json())
+  ]);
+  const c = document.getElementById('aConsole');
+  c.innerHTML = (lg.logs || []).slice(-100).map(l => `
+    <div class="log-line log-${(l.level||'info').toLowerCase()}"><span class="log-time">[${l.time||''}]</span>${l.message}</div>
+  `).join('');
+  c.scrollTop = c.scrollHeight;
+  document.getElementById('aHistTable').innerHTML = (hi.history || []).slice(0, 50).map(h => `
+    <tr>
+      <td>@${h.username}</td><td><b>${h.guild_id}</b></td><td><span class="badge badge-info">${h.region}</span></td>
+      <td>${h.count}</td><td style="color:var(--muted);">${new Date((h.at||0)*1000).toLocaleString()}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No history yet.</td></tr>';
+}
+async function initAdmin() {
+  const ok = await loadStats();
+  if (!ok) {
+    document.getElementById('lockScreen').style.display = 'flex';
+    document.getElementById('adminApp').style.display = 'none';
+    return;
+  }
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('adminApp').style.display = 'block';
+  loadUsers(); loadCoupons(); loadSquads(); loadNotices(); loadSettings(); loadLogs();
+}
+initAdmin();
+setInterval(() => {
+  if (document.getElementById('adminApp').style.display === 'block') {
+    loadStats(); loadSquads(); loadLogs();
+  }
+}, 5000);
+</script>
+</body>
+</html>
